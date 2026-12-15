@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # Script to set the version in pubspec.yaml
-# Usage: ./scripts/set_version.sh <version>
-# Example: ./scripts/set_version.sh 1.2.3
+# Usage: ./change_version.sh <version>
+# Example: ./change_version.sh 1.2.3
 
 set -e
 
@@ -21,7 +21,9 @@ if [ ! -f "$PUBSPEC_PATH" ]; then
     exit 1
 fi
 
-# Update the version line in pubspec.yaml
-sed -i'' "s/^version: .*/version: $VERSION/" "$PUBSPEC_PATH"
+# Update the version line in pubspec.yaml. Written to a second file rather
+# than edited in place, because GNU and BSD sed disagree on how -i is spelled.
+sed "s/^version: .*/version: $VERSION/" "$PUBSPEC_PATH" > "$PUBSPEC_PATH.tmp"
+mv "$PUBSPEC_PATH.tmp" "$PUBSPEC_PATH"
 
 echo "Version updated to $VERSION in pubspec.yaml"

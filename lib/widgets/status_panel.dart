@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../device_provider.dart';
 
 class StatusPanel extends StatelessWidget {
@@ -20,17 +21,17 @@ class StatusPanel extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 12),
-                
+
                 if (provider.isConnected) ...[
                   // System status indicators
                   if (provider.systemStatus != null) ...[
                     _buildStatusGrid(context, provider),
                     const SizedBox(height: 12),
                   ],
-                  
+
                   // Device information
                   _buildDeviceInfo(context, provider),
-                  
+
                   // Error information
                   if (provider.lastError.isNotEmpty) ...[
                     const SizedBox(height: 12),
@@ -50,7 +51,7 @@ class StatusPanel extends StatelessWidget {
 
   Widget _buildStatusGrid(BuildContext context, DeviceProvider provider) {
     final status = provider.systemStatus!;
-    
+
     return Column(
       children: [
         Row(
@@ -158,21 +159,23 @@ class StatusPanel extends StatelessWidget {
             children: [
               Icon(Icons.info_outline, color: Colors.blue, size: 16),
               const SizedBox(width: 6),
-              Text(
-                'Device Information',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Colors.blue,
-                  fontWeight: FontWeight.w600,
+              Expanded(
+                child: Text(
+                  'Device Information',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Colors.blue,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 6),
-          
+
           if (provider.deviceInfo.isNotEmpty) ...[
             _buildInfoRow('Device', provider.deviceInfo),
           ],
-          
+
           if (provider.systemVersion.isNotEmpty) ...[
             _buildInfoRow('Version', provider.systemVersion),
           ],
@@ -201,10 +204,7 @@ class StatusPanel extends StatelessWidget {
           Expanded(
             child: Text(
               value,
-              style: const TextStyle(
-                fontFamily: 'monospace',
-                fontSize: 10,
-              ),
+              style: const TextStyle(fontFamily: 'monospace', fontSize: 10),
             ),
           ),
         ],
@@ -213,6 +213,7 @@ class StatusPanel extends StatelessWidget {
   }
 
   Widget _buildErrorInfo(BuildContext context, DeviceProvider provider) {
+    final time = provider.lastErrorTime;
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
@@ -227,12 +228,26 @@ class StatusPanel extends StatelessWidget {
             children: [
               Icon(Icons.error_outline, color: Colors.red, size: 16),
               const SizedBox(width: 6),
-              Text(
-                'Last Error',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Colors.red,
-                  fontWeight: FontWeight.w600,
+              Expanded(
+                child: Text(
+                  time == null
+                      ? 'Last Error'
+                      : 'Last Error, reported at '
+                            '${TimeOfDay.fromDateTime(time).format(context)}',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Colors.red,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
+              ),
+              IconButton(
+                onPressed: provider.clearLastError,
+                icon: const Icon(Icons.close, size: 16),
+                color: Colors.red,
+                tooltip: 'Dismiss',
+                visualDensity: VisualDensity.compact,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(),
               ),
             ],
           ),
@@ -255,24 +270,18 @@ class StatusPanel extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          Icon(
-            Icons.link_off,
-            size: 32,
-            color: Colors.grey[400],
-          ),
+          Icon(Icons.link_off, size: 32, color: Colors.grey[400]),
           const SizedBox(height: 8),
           Text(
             'Not Connected',
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              color: Colors.grey[600],
-            ),
+            style: Theme.of(context).textTheme.titleSmall
+                ?.copyWith(color: Colors.grey[600]),
           ),
           const SizedBox(height: 4),
           Text(
             'Connect to the SPD1305X to view device status',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Colors.grey[500],
-            ),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: Colors.grey[500]),
             textAlign: TextAlign.center,
           ),
         ],

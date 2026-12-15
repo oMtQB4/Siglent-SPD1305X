@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The app talks to the power supply over TCP. Debug builds get this
+         permission from the debug manifest; release builds need it here. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="spd1305x"
+        android:label="SPD1305X"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

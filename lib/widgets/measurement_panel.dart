@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../device_provider.dart';
 
 class MeasurementPanel extends StatelessWidget {
@@ -20,43 +21,43 @@ class MeasurementPanel extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 12),
-                
+
                 // Voltage measurement
                 _buildMeasurementRow(
                   context,
                   'Voltage',
-                  provider.ch1Voltage,
+                  provider.voltage,
                   'V',
                   Icons.electrical_services,
                   Colors.blue,
                 ),
-                
+
                 const SizedBox(height: 8),
-                
+
                 // Current measurement
                 _buildMeasurementRow(
                   context,
                   'Current',
-                  provider.ch1Current,
+                  provider.current,
                   'A',
                   Icons.flash_on,
                   Colors.orange,
                 ),
-                
+
                 const SizedBox(height: 8),
-                
+
                 // Power measurement
                 _buildMeasurementRow(
                   context,
                   'Power',
-                  provider.ch1Power,
+                  provider.power,
                   'W',
                   Icons.power,
                   Colors.red,
                 ),
-                
+
                 const SizedBox(height: 12),
-                
+
                 // Mode indicator
                 if (provider.systemStatus != null) ...[
                   Container(
@@ -112,7 +113,7 @@ class MeasurementPanel extends StatelessWidget {
   Widget _buildMeasurementRow(
     BuildContext context,
     String label,
-    double value,
+    double? value,
     String unit,
     IconData icon,
     Color color,
@@ -134,17 +135,15 @@ class MeasurementPanel extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: color,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: color, fontWeight: FontWeight.w500),
                 ),
                 Text(
-                  '${value.toStringAsFixed(3)} $unit',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: color,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  value == null
+                      ? '— $unit'
+                      : '${value.toStringAsFixed(3)} $unit',
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(color: color, fontWeight: FontWeight.bold),
                 ),
               ],
             ),
