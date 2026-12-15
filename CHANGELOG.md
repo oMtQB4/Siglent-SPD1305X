@@ -1,3 +1,9 @@
+## 1.0.3 (2026-12-15)
+
+### Bug Fixes
+
+* fix: ci fix (91deec528f0b8a1e2b781a93d28bf7a4d2eccbea)
+
 ## 1.0.2 (2026-12-15)
 
 ### Bug Fixes
