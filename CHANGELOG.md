@@ -1,3 +1,9 @@
+## 1.0.2 (2026-12-15)
+
+### Bug Fixes
+
+* fix: complete review with many fixes (f99bef357c312370674cbe0dd4ce25c0750e71c5)
+
 ## 1.0.1 (2025-12-18)
 
 ### Bug Fixes
